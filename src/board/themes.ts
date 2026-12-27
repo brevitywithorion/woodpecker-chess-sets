@@ -85,8 +85,8 @@ export const PIECE_SETS: readonly PieceSet[] = [
 export const DEFAULT_BOARD_THEME = 'brown';
 export const DEFAULT_PIECE_SET = 'cburnett';
 
-const BOARD_THEME_STORAGE_KEY = 'woodpecker.boardTheme';
-const PIECE_SET_STORAGE_KEY = 'woodpecker.pieceSet';
+export const BOARD_THEME_STORAGE_KEY = 'woodpecker.boardTheme';
+export const PIECE_SET_STORAGE_KEY = 'woodpecker.pieceSet';
 const LICHESS_ASSET_BASE = 'https://lichess1.org/assets';
 
 const PIECE_ROLES: readonly [string, string][] = [

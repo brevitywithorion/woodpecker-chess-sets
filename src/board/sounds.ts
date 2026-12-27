@@ -1,6 +1,6 @@
 export type BoardSound = 'move' | 'capture' | 'wrong' | 'success';
 
-const SOUND_STORAGE_KEY = 'woodpecker.soundEnabled';
+export const SOUND_STORAGE_KEY = 'woodpecker.soundEnabled';
 
 // Lichess' own sound files, served from its asset CDN.
 const SOUND_BASE = 'https://lichess1.org/assets/sound/standard';

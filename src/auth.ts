@@ -1,4 +1,26 @@
 import { BASE_PATH } from './util';
+import { BLIND_HIDDEN_PLIES_KEY } from './puzzle/ui';
+import { BOARD_SIZE_STORAGE_KEY } from './board/size';
+import { SOUND_STORAGE_KEY } from './board/sounds';
+import { BOARD_THEME_STORAGE_KEY, PIECE_SET_STORAGE_KEY } from './board/themes';
+
+// Keys this app writes to localStorage. Logout removes only these, so data
+// stored by other apps on the same origin is kept.
+const APP_STORAGE_KEYS = [
+  BLIND_HIDDEN_PLIES_KEY,
+  BOARD_THEME_STORAGE_KEY,
+  PIECE_SET_STORAGE_KEY,
+  SOUND_STORAGE_KEY,
+  BOARD_SIZE_STORAGE_KEY,
+];
+
+const clearAppStorage = (): void => {
+  try {
+    for (const key of APP_STORAGE_KEYS) localStorage.removeItem(key);
+  } catch {
+    // Storage may be unavailable (private mode); nothing to clear.
+  }
+};
 
 export interface Me {
   id: string;
@@ -75,7 +97,7 @@ export class Auth {
 
   async logout() {
     await apiFetch('/api/auth/logout', { method: 'POST' });
-    localStorage.clear();
+    clearAppStorage();
     this.me = undefined;
   }
 }
