@@ -53,6 +53,19 @@ describe('importPuzzles', () => {
     expect(Number(again.rows[0].n)).toBe(2);
   });
 
+  it('stores no theme row for a puzzle with a blank Themes column', async () => {
+    const db = await createTestDb();
+    const csv = ['PuzzleId,FEN,Moves', line('p1', ''), line('p2', 'fork'), line('p3', '   ')];
+    const result = await importPuzzles(db, Readable.from(csv));
+    expect(result.rows).toBe(3);
+    const themes = await db.execute('SELECT puzzle_id, theme FROM puzzle_themes ORDER BY puzzle_id');
+    expect(themes.rows.map(r => [r.puzzle_id, r.theme])).toEqual([['p2', 'fork']]);
+    const empty = await db.execute(`SELECT COUNT(*) AS n FROM puzzle_themes WHERE theme = ''`);
+    expect(Number(empty.rows[0].n)).toBe(0);
+    const puzzles = await db.execute('SELECT COUNT(*) AS n FROM puzzles');
+    expect(Number(puzzles.rows[0].n)).toBe(3);
+  });
+
   it('respects the row limit', async () => {
     const db = await createTestDb();
     const csv = [line('p1', 'fork'), line('p2', 'fork'), line('p3', 'fork')];

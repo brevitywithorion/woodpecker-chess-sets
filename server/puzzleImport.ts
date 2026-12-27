@@ -108,12 +108,8 @@ export async function importPuzzles(
         row.openingTags,
       ],
     });
-    pending.push({
-      sql: 'INSERT INTO puzzle_themes (puzzle_id, theme) VALUES (?, ?) ON CONFLICT (puzzle_id, theme) DO NOTHING',
-      args: [row.id, row.themes.length ? row.themes[0] : ''],
-    });
-    // Remaining themes for this puzzle.
-    for (const theme of row.themes.slice(1))
+    // A puzzle with no themes gets no theme rows, so no empty-string theme is stored.
+    for (const theme of row.themes)
       pending.push({
         sql: 'INSERT INTO puzzle_themes (puzzle_id, theme) VALUES (?, ?) ON CONFLICT (puzzle_id, theme) DO NOTHING',
         args: [row.id, theme],
